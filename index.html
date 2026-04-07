@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahamadou Diakite - Bati par le Digital</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --navy: #0A1F44;
+  --gold: #B8963E;
+  --cream: #FAF7F2;
+  --dark: #111;
+  --mid: #555;
+  --light: #aaa;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+/* ── SECTION 1 : HERO ── */
+.s1 {
+  height: 100vh;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.s1-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.s1-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  margin-bottom: 40px;
+  animation: grow 1.5s ease forwards;
+}
+
+@keyframes grow {
+  from { height: 0; opacity: 0; }
+  to { height: 80px; opacity: 1; }
+}
+
+.s1-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadein 1s ease 0.5s forwards;
+}
+
+.s1-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 900;
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+  letter-spacing: -2px;
+  opacity: 0;
+  animation: fadein 1s ease 0.8s forwards;
+}
+
+.s1-title em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.s1-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+  margin-top: 20px;
+  text-align: center;
+  opacity: 0;
+  animation: fadein 1s ease 1.2s forwards;
+}
+
+.s1-scroll {
+  position: absolute;
+  bottom: 40px;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  animation: bounce 2s infinite 2s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS SCROLL ── */
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section.dark {
+  background: var(--navy);
+  color: #fff;
+}
+
+.section.cream { background: var(--cream); }
+.section.white { background: #fff; }
+
+.inner {
+  max-width: 720px;
+  width: 100%;
+}
+
+.chapter {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.chapter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 32px;
+  letter-spacing: -1px;
+}
+
+.section.dark .chapter-title { color: #fff; }
+.section.cream .chapter-title,
+.section.white .chapter-title { color: var(--navy); }
+
+.chapter-title em { color: var(--gold); font-style: italic; }
+
+.body-text {
+  font-size: 17px;
+  line-height: 1.9;
+  font-weight: 300;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.section.dark .body-text { color: rgba(255,255,255,0.75); }
+.section.cream .body-text,
+.section.white .body-text { color: #444; }
+
+.body-text strong { font-weight: 600; color: var(--navy); }
+.section.dark .body-text strong { color: var(--gold); }
+
+.rule { width: 60px; height: 2px; background: var(--gold); margin: 28px 0; }
+
+/* ── SECTION CHIFFRES ── */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.num-item { text-align: center; }
+
+.num-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.num-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* ── SECTION FINALE ── */
+.s-final {
+  background: #000;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 40px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.s-final.visible { opacity: 1; transform: translateY(0); }
+
+.final-line {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+
+.final-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3.5vw, 36px);
+  font-style: italic;
+  color: #fff;
+  line-height: 1.5;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.final-quote em { color: var(--gold); font-style: normal; font-weight: 900; }
+
+.final-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.final-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="s1">
+  <div class="s1-grid"></div>
+  <div class="s1-line"></div>
+  <div class="s1-tag">Bâti par le digital</div>
+  <div class="s1-title">On ne m'attendait<br>pas <em>ici.</em></div>
+  <div class="s1-sub">C'est exactement pour ça que je viens.</div>
+  <div class="s1-scroll">↓ &nbsp; scroll</div>
+</section>
+
+<!-- CHAPITRE 1 -->
+<section class="section dark">
+  <div class="inner">
+    <div class="chapter">Chapitre 01 - Les fondations</div>
+    <div class="chapter-title">J'ai commencé<br>par les <em>mains.</em></div>
+    <div class="rule"></div>
+    <div class="body-text">
+      J'ai commencé par la restauration. Les horaires impossibles, apprendre à tenir, à livrer quoi qu'il arrive. Puis la maçonnerie - le ciment, le froid, les chantiers tôt le matin. Et vingt ans de boxe en parallèle, jusqu'au niveau de demi-finaliste national.<br><br>
+      Ce n'est pas un parcours classique. C'est le mien. Et c'est ce qui m'a appris des choses qu'aucun cours ne m'aurait données.
+    </div>
+    <div class="numbers">
+      <div class="num-item">
+        <div class="num-big">20</div>
+        <div class="num-label">Ans de boxe</div>
+      </div>
+      <div class="num-item">
+        <div class="num-big">3×</div>
+        <div class="num-label">Pour trouver ma voie</div>
+      </div>
+      <div class="num-item">
+        <div class="num-big">1</div>
+        <div class="num-label">Destination</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPITRE 2 -->
+<section class="section cream">
+  <div class="inner">
+    <div class="chapter">Chapitre 02 - La recherche</div>
+    <div class="chapter-title">Je n'ai pas erré.<br><em>J'ai cherché.</em></div>
+    <div class="rule"></div>
+    <div class="body-text">
+      À un moment, j'ai tout lâché pour me lancer dans le digital. Sans filet, sans diplôme reconnu dans ce domaine. Juste la conviction que c'était là que je devais aller.<br><br>
+      De l'IIM Léonard de Vinci à Malakoff Humanis, j'ai appris à penser produit, à piloter des projets, à travailler avec des équipes techniques et métier. Chaque fois que j'ai recommencé, ce n'était pas un échec - c'était un pas de plus vers ce que je voulais vraiment faire.
+    </div>
+  </div>
+</section>
+
+<!-- CHAPITRE 3 -->
+<section class="section dark">
+  <div class="inner">
+    <div class="chapter">Chapitre 03 - L'objectif</div>
+    <div class="chapter-title">Chief Digital<br><em>Officer.</em></div>
+    <div class="rule"></div>
+    <div class="body-text">
+      C'est là où je veux aller, dans les dix prochaines années. Pas pour le titre - mais parce que je crois que la transformation digitale touche avant tout les gens, les organisations, les habitudes de travail. Et pour conduire ça sérieusement, il faut avoir vécu les deux côtés : le terrain et la stratégie.<br><br>
+      L'ESSEC MS MMD est l'étape qui me manque. Le niveau académique et le réseau pour passer à une autre échelle.
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="s-final">
+  <div class="final-line">Feuille d'expression libre · MS MMD · ESSEC Business School · 2026</div>
+  <div class="final-quote">
+    "Je n'ai pas erré.<br>
+    J'ai cherché ma voie —<br>
+    et chaque recommencement<br>
+    m'a rapproché de ce que<br>
+    je devais <em>devenir.</em>"
+  </div>
+  <div class="final-name">Mahamadou Diakite</div>
+  <div class="final-tag">Cachan, Île-de-France · Candidature MS MMD 2026</div>
+</section>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.section, .s-final').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
